@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as DemoRouteImport } from './routes/demo'
+import { Route as DemoCrmRouteImport } from './routes/demo-crm'
 import { Route as AppCatalogoRouteImport } from './routes/_app/catalogo'
 import { Route as AppConfiguracoesRouteImport } from './routes/_app/configuracoes'
 import { Route as AppConversasRouteImport } from './routes/_app/conversas'
@@ -38,6 +39,11 @@ const AuthRoute = AuthRouteImport.update({
 const DemoRoute = DemoRouteImport.update({
   id: '/demo',
   path: '/demo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoCrmRoute = DemoCrmRouteImport.update({
+  id: '/demo-crm',
+  path: '/demo-crm',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppCatalogoRoute = AppCatalogoRouteImport.update({
@@ -80,6 +86,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/demo': typeof DemoRoute
+  '/demo-crm': typeof DemoCrmRoute
   '/catalogo': typeof AppCatalogoRoute
   '/configuracoes': typeof AppConfiguracoesRoute
   '/conversas': typeof AppConversasRoute
@@ -92,6 +99,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/demo': typeof DemoRoute
+  '/demo-crm': typeof DemoCrmRoute
   '/catalogo': typeof AppCatalogoRoute
   '/configuracoes': typeof AppConfiguracoesRoute
   '/conversas': typeof AppConversasRoute
@@ -106,6 +114,7 @@ export interface FileRoutesById {
   '/_app': typeof AppRouteWithChildren
   '/auth': typeof AuthRoute
   '/demo': typeof DemoRoute
+  '/demo-crm': typeof DemoCrmRoute
   '/_app/catalogo': typeof AppCatalogoRoute
   '/_app/configuracoes': typeof AppConfiguracoesRoute
   '/_app/conversas': typeof AppConversasRoute
@@ -120,6 +129,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/demo'
+    | '/demo-crm'
     | '/catalogo'
     | '/configuracoes'
     | '/conversas'
@@ -132,6 +142,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/demo'
+    | '/demo-crm'
     | '/catalogo'
     | '/configuracoes'
     | '/conversas'
@@ -145,6 +156,7 @@ export interface FileRouteTypes {
     | '/_app'
     | '/auth'
     | '/demo'
+    | '/demo-crm'
     | '/_app/catalogo'
     | '/_app/configuracoes'
     | '/_app/conversas'
@@ -159,6 +171,7 @@ export interface RootRouteChildren {
   AppRoute: typeof AppRouteWithChildren
   AuthRoute: typeof AuthRoute
   DemoRoute: typeof DemoRoute
+  DemoCrmRoute: typeof DemoCrmRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -189,6 +202,13 @@ declare module '@tanstack/react-router' {
       path: '/demo'
       fullPath: '/demo'
       preLoaderRoute: typeof DemoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo-crm': {
+      id: '/demo-crm'
+      path: '/demo-crm'
+      fullPath: '/demo-crm'
+      preLoaderRoute: typeof DemoCrmRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_app/catalogo': {
@@ -270,6 +290,7 @@ const rootRouteChildren: RootRouteChildren = {
   AppRoute: AppRouteWithChildren,
   AuthRoute: AuthRoute,
   DemoRoute: DemoRoute,
+  DemoCrmRoute: DemoCrmRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
