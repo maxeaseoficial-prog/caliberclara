@@ -1,4 +1,4 @@
-# Cáliber Clara · escopo v0.1 (rascunho para a gente ajustar)
+# Cáliber Clara · escopo v0.2
 
 Rascunho feito a partir da leitura do site da aula (alma-da-sdr.lovable.app) e do `sdr-kit.zip`. Tudo o que está marcado como **[decidir]** ainda não foi decidido.
 
@@ -49,16 +49,21 @@ O que já é portátil: migrations SQL, Edge Functions, `registrar_ambiente`, cr
 - **WhatsApp**: número por QR pode ser bloqueado em abordagem ativa; o oficial exige template aprovado para iniciar conversa.
 - **LGPD**: base legal para contatar, opt-out em toda mensagem e registro de origem do dado.
 
-## 7. Perguntas abertas
-1. Só leads que já demonstraram interesse ou também abordagem a frio?
-2. CRM novo ou integrar com o existente, e como a Tower entra?
-3. Canais: Instagram (direct), WhatsApp ou os dois?
-4. Quem recebe o lead quente e como (pessoa, agenda, reunião)?
-5. Qual o perfil de cliente ideal da Cáliber que ela deve buscar?
+## 7. Decisões (07/12)
+1. **Quem a Clara contata:** leads que interagem (entrada) **e** abordagem a frio.
+2. **Canais de abordagem a frio:** Instagram e LinkedIn. Entrada: Instagram e, se a gente quiser, WhatsApp.
+3. **CRM:** próprio, integrado ao app da Clara. Conexão com outro CRM (e com a Tower) fica para depois, por adaptador.
+4. **Hospedagem:** app na Vercel (deploy automático a cada push na `main`), banco no Supabase nosso.
+
+### Ainda em aberto
+- Quem recebe o lead quente e como (pessoa, agenda, reunião).
+- Perfil de cliente ideal que a Clara deve buscar.
+- Modelo de IA e chave (Claude ou outro).
+- Como fazer a abordagem a frio dentro das regras: Instagram e LinkedIn não oferecem API oficial para mensagem fria em massa, e automação por login/scraping viola os termos e pode derrubar as contas. Caminhos possíveis: a Clara prepara a lista e a mensagem e uma pessoa envia (semiautomático), ferramenta aprovada do LinkedIn (ex.: Sales Navigator com limites), ou convite/comentário feito pela conta de forma humana. Decidir antes da fase 5.
 
 ## 8. Fases sugeridas
 1. **Fundação**: Supabase e app nossos, sem Lovable; kit rodando no simulador.
 2. **Cérebro**: alma da Clara e ferramentas de SDR; banca adaptada.
-3. **Canal e CRM**: WhatsApp e/ou Instagram de entrada, CRM ligado.
+3. **CRM próprio e canal de entrada**: leads, funil, conversas e histórico no banco; Instagram/WhatsApp de entrada.
 4. **Nutrição e transferência**: régua e briefing para o time.
-5. **Prospecção ativa**: descoberta de leads e outbound, só depois das regras das redes definidas.
+5. **Prospecção a frio (Instagram e LinkedIn)**: descoberta de leads, mensagem e fila de envio, no formato definido nas regras acima.
