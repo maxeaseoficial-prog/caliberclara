@@ -16,6 +16,7 @@ import { Route as AppConversasRouteImport } from './routes/_app/conversas'
 import { Route as AppCrmRouteImport } from './routes/_app/crm'
 import { Route as AppPainelRouteImport } from './routes/_app/painel'
 import { Route as AppReguaRouteImport } from './routes/_app/regua'
+import { Route as ApiClaraRouteImport } from './routes/api/clara'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -51,6 +52,11 @@ const AppReguaRoute = AppReguaRouteImport.update({
   path: '/regua',
   getParentRoute: () => AppRoute,
 } as any)
+const ApiClaraRoute = ApiClaraRouteImport.update({
+  id: '/api/clara',
+  path: '/api/clara',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/crm': typeof AppCrmRoute
   '/painel': typeof AppPainelRoute
   '/regua': typeof AppReguaRoute
+  '/api/clara': typeof ApiClaraRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -67,6 +74,7 @@ export interface FileRoutesByTo {
   '/crm': typeof AppCrmRoute
   '/painel': typeof AppPainelRoute
   '/regua': typeof AppReguaRoute
+  '/api/clara': typeof ApiClaraRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -77,13 +85,27 @@ export interface FileRoutesById {
   '/_app/crm': typeof AppCrmRoute
   '/_app/painel': typeof AppPainelRoute
   '/_app/regua': typeof AppReguaRoute
+  '/api/clara': typeof ApiClaraRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/configuracoes' | '/conversas' | '/crm' | '/painel' | '/regua'
+    | '/'
+    | '/configuracoes'
+    | '/conversas'
+    | '/crm'
+    | '/painel'
+    | '/regua'
+    | '/api/clara'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/configuracoes' | '/conversas' | '/crm' | '/painel' | '/regua'
+  to:
+    | '/'
+    | '/configuracoes'
+    | '/conversas'
+    | '/crm'
+    | '/painel'
+    | '/regua'
+    | '/api/clara'
   id:
     | '__root__'
     | '/'
@@ -93,11 +115,13 @@ export interface FileRouteTypes {
     | '/_app/crm'
     | '/_app/painel'
     | '/_app/regua'
+    | '/api/clara'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AppRoute: typeof AppRouteWithChildren
+  ApiClaraRoute: typeof ApiClaraRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -151,6 +175,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppReguaRouteImport
       parentRoute: typeof AppRoute
     }
+    '/api/clara': {
+      id: '/api/clara'
+      path: '/api/clara'
+      fullPath: '/api/clara'
+      preLoaderRoute: typeof ApiClaraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -175,6 +206,7 @@ const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppRoute: AppRouteWithChildren,
+  ApiClaraRoute: ApiClaraRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

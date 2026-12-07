@@ -90,26 +90,28 @@ function lerJson(texto: string): Omit<RespostaClara, "modelo"> {
   };
 }
 
+export async function rodarClara(data: Entrada): Promise<RespostaClara> {
+  const historico = data.historico.slice(-20);
+  if (historico.length === 0) throw new Error("Sem mensagem para responder.");
+  const sistema = montarPrompt(data.canal, data.origem);
+  const groq = process.env["GROQ_API_KEY"];
+  const gemini = process.env["GEMINI_API_KEY"];
+  const erros: string[] = [];
+  const tentativas: (() => Promise<{ texto: string; modelo: string }>)[] = [];
+  if (groq) tentativas.push(() => chamarGroq(sistema, historico, groq));
+  if (gemini) tentativas.push(() => chamarGemini(sistema, historico, gemini));
+  if (tentativas.length === 0) throw new Error("Nenhuma chave de IA configurada no servidor.");
+  for (const t of tentativas) {
+    try {
+      const { texto, modelo } = await t();
+      return { ...lerJson(texto), modelo };
+    } catch (e) {
+      erros.push(e instanceof Error ? e.message : "erro");
+    }
+  }
+  throw new Error(`Os modelos não responderam (${erros.join("; ")}).`);
+}
+
 export const responderComoClara = createServerFn({ method: "POST" })
   .validator((d: Entrada) => d)
-  .handler(async ({ data }): Promise<RespostaClara> => {
-    const historico = data.historico.slice(-20);
-    if (historico.length === 0) throw new Error("Sem mensagem para responder.");
-    const sistema = montarPrompt(data.canal, data.origem);
-    const groq = process.env["GROQ_API_KEY"];
-    const gemini = process.env["GEMINI_API_KEY"];
-    const erros: string[] = [];
-    const tentativas: (() => Promise<{ texto: string; modelo: string }>)[] = [];
-    if (groq) tentativas.push(() => chamarGroq(sistema, historico, groq));
-    if (gemini) tentativas.push(() => chamarGemini(sistema, historico, gemini));
-    if (tentativas.length === 0) throw new Error("Nenhuma chave de IA configurada no servidor.");
-    for (const t of tentativas) {
-      try {
-        const { texto, modelo } = await t();
-        return { ...lerJson(texto), modelo };
-      } catch (e) {
-        erros.push(e instanceof Error ? e.message : "erro");
-      }
-    }
-    throw new Error(`Os modelos não responderam (${erros.join("; ")}).`);
-  });
+  .handler(async ({ data }): Promise<RespostaClara> => rodarClara(data));
