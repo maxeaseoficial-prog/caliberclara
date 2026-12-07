@@ -22,7 +22,9 @@ function Conversas() {
   const [ultima, setUltima] = useState<RespostaClara | null>(null);
   const fim = useRef<HTMLDivElement>(null);
 
-  useEffect(() => fim.current?.scrollIntoView({ behavior: "smooth" }), [msgs, lendo]);
+  useEffect(() => {
+    fim.current?.scrollIntoView({ behavior: "smooth" });
+  }, [msgs, lendo]);
 
   async function enviar(historico: MensagemChat[]) {
     setLendo(true);
