@@ -1,0 +1,11 @@
+# SDR Kit · Etapa 2 · Canal WhatsApp oficial (Zernio)
+# Acrescente ao supabase/config.toml do projeto. As duas validam sozinhas: zernio-entrada com ?token= (e a assinatura
+# X-Zernio-Signature quando o webhook foi registrado por ?instalar=1); zernio-envio com x-token-interno, porque só o
+# whatsapp-envio e o backend a chamam. Se a etapa Evolution não foi aplicada, acrescente também os blocos de
+# midia-processar, fila-tick e whatsapp-envio do fragmento da skill sdr-02-canal-evolution.
+
+[functions.zernio-entrada]
+verify_jwt = false
+
+[functions.zernio-envio]
+verify_jwt = false

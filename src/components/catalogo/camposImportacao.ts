@@ -1,0 +1,150 @@
+// SDR Kit · colunas aceitas na importação por CSV (produtos e condições) com sinônimos de cabeçalho
+import type { CampoImportacao } from "@/types/catalogo";
+
+export const CAMPOS_PRODUTO: CampoImportacao[] = [
+  {
+    chave: "sku",
+    rotulo: "Código (SKU)",
+    tipo: "texto",
+    obrigatorio: true,
+    sinonimos: ["sku", "codigo", "cod", "codigo_produto", "referencia", "ref"],
+  },
+  {
+    chave: "nome",
+    rotulo: "Nome",
+    tipo: "texto",
+    obrigatorio: true,
+    sinonimos: ["nome", "produto", "titulo", "nome_produto", "name", "title"],
+  },
+  {
+    chave: "categoria",
+    rotulo: "Categoria",
+    tipo: "texto",
+    sinonimos: ["categoria", "category", "grupo", "linha"],
+  },
+  {
+    chave: "descricao",
+    rotulo: "Descrição",
+    tipo: "texto",
+    sinonimos: ["descricao", "description", "detalhes"],
+  },
+  {
+    chave: "preco",
+    rotulo: "Preço",
+    tipo: "numero",
+    obrigatorio: true,
+    sinonimos: ["preco", "valor", "price", "preco_venda", "preco_de", "valor_venda"],
+  },
+  {
+    chave: "preco_pix",
+    rotulo: "Preço no PIX",
+    tipo: "numero",
+    sinonimos: ["preco_pix", "pix", "valor_pix", "preco_a_vista", "a_vista"],
+  },
+  {
+    chave: "estoque",
+    rotulo: "Estoque",
+    tipo: "inteiro",
+    padrao: 0,
+    sinonimos: ["estoque", "qtd", "quantidade", "stock", "saldo", "qtde"],
+  },
+  {
+    chave: "prazo_envio_dias",
+    rotulo: "Prazo de envio (dias)",
+    tipo: "inteiro",
+    padrao: 2,
+    sinonimos: ["prazo_envio_dias", "prazo", "prazo_envio", "dias_envio", "prazo_dias"],
+  },
+  {
+    chave: "peso_gramas",
+    rotulo: "Peso (gramas)",
+    tipo: "inteiro",
+    sinonimos: ["peso_gramas", "peso", "peso_g", "gramas"],
+  },
+  {
+    chave: "imagem_url",
+    rotulo: "Foto (endereço)",
+    tipo: "texto",
+    sinonimos: ["imagem_url", "imagem", "foto", "image", "url_imagem"],
+  },
+  {
+    chave: "ativo",
+    rotulo: "Ativo",
+    tipo: "booleano",
+    padrao: true,
+    sinonimos: ["ativo", "active", "disponivel", "status", "publicado"],
+  },
+];
+
+export const CAMPOS_CONDICAO: CampoImportacao[] = [
+  {
+    chave: "tipo",
+    rotulo: "Tipo (pagamento ou frete)",
+    tipo: "opcao",
+    opcoes: ["pagamento", "frete"],
+    obrigatorio: true,
+    sinonimos: ["tipo", "type", "categoria"],
+  },
+  {
+    chave: "nome",
+    rotulo: "Nome",
+    tipo: "texto",
+    obrigatorio: true,
+    sinonimos: ["nome", "condicao", "forma", "forma_pagamento", "name"],
+  },
+  {
+    chave: "descricao",
+    rotulo: "Descrição",
+    tipo: "texto",
+    sinonimos: ["descricao", "description", "detalhes", "regra"],
+  },
+  {
+    chave: "parcelas_max",
+    rotulo: "Parcelas (máximo)",
+    tipo: "inteiro",
+    padrao: 1,
+    sinonimos: ["parcelas_max", "parcelas", "max_parcelas", "parcelas_maximo", "parcelamento"],
+  },
+  {
+    chave: "juros_mensal_pct",
+    rotulo: "Juros ao mês (%)",
+    tipo: "numero",
+    padrao: 0,
+    sinonimos: ["juros_mensal_pct", "juros", "juros_mensal", "juros_pct", "juros_mes"],
+  },
+  {
+    chave: "desconto_pct",
+    rotulo: "Desconto (%)",
+    tipo: "numero",
+    padrao: 0,
+    sinonimos: ["desconto_pct", "desconto", "discount"],
+  },
+  {
+    chave: "valor_minimo",
+    rotulo: "Valor mínimo do pedido",
+    tipo: "numero",
+    padrao: 0,
+    sinonimos: ["valor_minimo", "minimo", "valor_min", "pedido_minimo", "minimo_pedido"],
+  },
+  {
+    chave: "valor",
+    rotulo: "Valor (frete ou taxa)",
+    tipo: "numero",
+    padrao: 0,
+    sinonimos: ["valor", "preco", "custo", "taxa"],
+  },
+  {
+    chave: "regioes",
+    rotulo: "Regiões",
+    tipo: "texto",
+    padrao: "todas",
+    sinonimos: ["regioes", "regiao", "abrangencia", "onde"],
+  },
+  {
+    chave: "ativo",
+    rotulo: "Ativo",
+    tipo: "booleano",
+    padrao: true,
+    sinonimos: ["ativo", "active", "disponivel", "status"],
+  },
+];

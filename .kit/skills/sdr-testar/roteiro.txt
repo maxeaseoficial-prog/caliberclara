@@ -1,0 +1,26 @@
+Conversa A, lead que fecha (no simulador ou no segundo celular):
+1. "oi, vcs tem fone bluetooth?"
+2. "pra academia, algo até 200"
+3. "tem em estoque? quanto fica no pix"
+4. "sou de Florianópolis"
+5. "fecho, pix"
+   (pague ou confirme a cobrança no painel do Asaas sandbox)
+6. "já caiu?"
+   (na tela Pedidos, preencha um código de rastreio)
+7. "e o rastreio?"
+
+O que conferir: card foi de novo para em_qualificacao, qualificado, link_enviado, pago e enviado; score subiu até 100; estoque do produto baixou; a linha do tempo mostra cada ferramenta chamada.
+
+Conversa B, lead que some (dispara a régua):
+1. "quanto custa o smartwatch?"
+2. "nossa, tá caro"
+   (silêncio; na tela Régua, clique em "Enviar passo agora" na inscrição do lead)
+3. Responda qualquer coisa e confira que a inscrição cancelou com motivo respondeu e o lead voltou para em_qualificacao.
+
+O que conferir: objeção = preco, sentimento negativo, lead inscrito na sequência "Preço", mensagem da régua citando parcelamento com os números reais das condições.
+
+Conversa C, lead irritado (dispara o humano):
+1. "comprei semana passada e não chegou nada, absurdo"
+2. "quero falar com alguém"
+
+O que conferir: sentimento frustrado, lead na lista "Precisa de humano" do Painel, agente parado, atendente assume e responde pela tela Conversas, depois devolve para a IA.

@@ -1,0 +1,9 @@
+# SDR Kit · Etapa 5 · acrescente ao supabase/config.toml do projeto
+# asaas-webhook recebe chamadas do Asaas (sem JWT; valida o header asaas-access-token contra o cofre).
+# envio-notificar é chamada pelo gatilho envios_rastreio via chamar_funcao (x-token-interno).
+
+[functions.asaas-webhook]
+verify_jwt = false
+
+[functions.envio-notificar]
+verify_jwt = false

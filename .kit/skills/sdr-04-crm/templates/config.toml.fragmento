@@ -1,0 +1,8 @@
+# SDR Kit · Etapa 4 · acrescentar ao supabase/config.toml
+# analisar-conversa só recebe chamada interna (agente-sdr, whatsapp-entrada); valida o token interno por conta própria.
+[functions.analisar-conversa]
+verify_jwt = false
+
+# painel-resumo é chamado pelo app com o usuário logado.
+[functions.painel-resumo]
+verify_jwt = true

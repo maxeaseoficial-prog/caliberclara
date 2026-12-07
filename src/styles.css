@@ -1,0 +1,310 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+/*
+ * SDR Kit · design system "Papel e ouro".
+ *
+ * Tema único, escuro e deliberado: um cockpit de vendas pelo WhatsApp. Vidro, atmosfera,
+ * acento esmeralda e semânticas separadas (quente, morno, frio, humano, régua, erro).
+ *
+ * - Os valores finais vivem em :root (não existe .dark nem tema claro).
+ * - O bloco @theme inline mapeia as variáveis para utilitários do Tailwind v4
+ *   (--color-quente → text-quente, bg-quente/15; --shadow-brilho → shadow-brilho; --font-display → font-display).
+ * - Nenhum componente usa cor literal: tudo passa por estes tokens.
+ */
+
+@theme inline {
+  /* Tipografia */
+  --font-sans:
+    Montserrat, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display:
+    Montserrat, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Raio: inputs 10, cards 14, pílulas 999 */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 24px;
+  --radius-3xl: 32px;
+  --radius-4xl: 40px;
+
+  /* Cores shadcn */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-border-forte: var(--border-forte);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-overlay: var(--overlay);
+  --color-modal: var(--modal);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Semânticas (separadas do acento) */
+  --color-quente: var(--quente);
+  --color-morno: var(--morno);
+  --color-frio: var(--frio);
+  --color-humano: var(--humano);
+  --color-regua: var(--regua);
+  --color-erro: var(--erro);
+  --color-ouro: var(--ouro);
+  --color-sucesso: var(--sucesso);
+
+  /* Sombras */
+  --shadow-suave: 0 6px 20px rgba(14, 14, 14, 0.06);
+  --shadow-card: 0 1px 2px rgba(14, 14, 14, 0.04);
+  --shadow-realce: none;
+  --shadow-brilho: 0 0 0 1px rgba(241, 192, 93, 0.6), 0 6px 18px rgba(241, 192, 93, 0.2);
+  --shadow-modal: 0 24px 60px rgba(14, 14, 14, 0.18);
+  --shadow-filete: none;
+
+  /* Motion */
+  --ease-saida: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-modal-in: modal-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-modal-out: modal-out 150ms ease-out both;
+  --animate-surgir: surgir 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+:root {
+  --radius: 14px;
+
+  --background: #f4efe6;
+  --foreground: #0e0e0e;
+  --card: #ffffff;
+  --card-foreground: #0e0e0e;
+  --popover: #ffffff;
+  --popover-foreground: #0e0e0e;
+
+  --primary: #0e0e0e;
+  --primary-foreground: #ffffff;
+  --primary-hover: #2a2a2a;
+
+  --secondary: #ece6d9;
+  --secondary-foreground: #0e0e0e;
+  --muted: #ece6d9;
+  --muted-foreground: #6b6558;
+  --accent: #ece6d9;
+  --accent-foreground: #0e0e0e;
+
+  --destructive: #c8372d;
+  --destructive-foreground: #ffffff;
+
+  --border: #e3dccd;
+  --border-forte: #cfc6b3;
+  --input: #ffffff;
+  --ring: #f1c05d;
+
+  --overlay: rgba(14, 14, 14, 0.4);
+  --modal: #ffffff;
+
+  /* Semânticas */
+  --quente: #d9622b;
+  --morno: #b8841a;
+  --frio: #3f74c4;
+  --humano: #8a5cc0;
+  --regua: #b8841a;
+  --erro: #c8372d;
+  --ouro: #f1c05d;
+  --sucesso: #2f8f5b;
+
+  --chart-1: #f1c05d;
+  --chart-2: #0e0e0e;
+  --chart-3: #3f74c4;
+  --chart-4: #8a5cc0;
+  --chart-5: #d9622b;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0e0e0e;
+  --sidebar-primary: #0e0e0e;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f4efe6;
+  --sidebar-accent-foreground: #0e0e0e;
+  --sidebar-border: #e3dccd;
+  --sidebar-ring: #f1c05d;
+}
+
+/*
+ * Anima só `opacity` e `scale` (propriedades independentes). No Tailwind v4 as classes
+ * `translate-x-*`/`translate-y-*` escrevem a propriedade `translate`, que SOMA com `transform`:
+ * usar `transform: translate(-50%,-50%)` no keyframe deslocaria o modal duas vezes.
+ */
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    scale: 0.98;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes modal-out {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(14, 14, 14, 0.18) transparent;
+  }
+
+  html {
+    color-scheme: light;
+    background-color: var(--color-background);
+  }
+
+  body {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 22px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgba(241, 192, 93, 0.55);
+    color: var(--color-foreground);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type="time"]::-webkit-calendar-picker-indicator,
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Escala tipográfica do sistema */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+
+@utility titulo-pagina {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--color-foreground);
+}
+
+@utility titulo-secao {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-foreground);
+}
+
+@utility titulo-bloco {
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--color-foreground);
+}
+
+@utility num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Superfície de vidro: fundo translúcido, borda fina, realce superior, blur. */
+@utility vidro {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+}
+
+@utility vidro-leve {
+  background-color: var(--color-input);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-realce);
+}

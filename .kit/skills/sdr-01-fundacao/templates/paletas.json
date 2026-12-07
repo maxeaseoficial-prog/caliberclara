@@ -1,0 +1,162 @@
+{
+  "_leia": "SDR Kit · tokens de tema e de acento para `src/styles.css`. A etapa 01 reescreve APENAS os valores listados aqui, dentro do bloco `:root` (e as poucas linhas de `@theme inline` e `@layer base` indicadas em `_como_aplicar`). Estrutura do arquivo, utilitários (`vidro`, `titulo-pagina`, `eyebrow`, `num`), raios, tipografia, keyframes e classes NÃO mudam.",
+  "_como_aplicar": {
+    "1_tema": "escolhas.visual.estilo → `temas.noturno` (padrão, é o que já está no arquivo: se for noturno, não toque em nada de superfície) ou `temas.claro`. O valor `marca` do contrato (docs/personalizacao.md) é `temas.noturno` + o hex da marca como acento: trate como noturno e siga por `hex_do_cliente`. Substitua os valores das chaves de `temas.<estilo>.root` no bloco `:root` e aplique `temas.<estilo>.base` nas regras de `@layer base` indicadas por cada chave.",
+    "2_acento": "escolhas.visual.acento → `acentos.<nome>` ou hex do cliente (ver `hex_do_cliente`). Reescreva SÓ: `--primary`, `--primary-foreground`, `--primary-hover`, `--ring`, `--sidebar-primary`, `--sidebar-primary-foreground`, `--sidebar-ring`, `--chart-1` (todos = os campos do acento) e, em `@theme inline`, `--shadow-brilho` e `--shadow-filete`. Em `@layer base`: `::selection` recebe `selecao` e o primeiro `radial-gradient` de `body::before` recebe `rgba(<atmosfera>, 0.18)`.",
+    "3_conferir": "Depois de escrever: `bun run build` verde; abra `/painel` e `/catalogo` e confira que o botão primário, o filete do menu ativo e o anel de foco estão na cor nova, e que as pílulas de temperatura continuam nas cores de estado, independentes do acento.",
+    "4_nao_mexer": "As semânticas são significado, não decoração. `--quente`, `--morno`, `--frio`, `--humano`, `--regua`, `--erro`, `--destructive` e `--chart-2..5` ficam iguais nos dois temas e em qualquer acento."
+  },
+  "contraste_minimo": 4.5,
+  "hex_do_cliente": {
+    "quando": "escolhas.visual.acento não é um dos quatro nomes (o cliente colou um hex).",
+    "passos": [
+      "1. `--primary` = o hex do cliente.",
+      "2. Calcule o contraste do par candidato a `--primary-foreground` sobre `--primary`.",
+      "3. Se passar em 4.5, use. Se reprovar, teste #000000 e #FFFFFF e use o que passar (se os dois passarem, o de maior contraste).",
+      "4. Diga ao cliente em uma linha o que foi feito: 'sua cor entrou; o texto do botão ficou preto/branco porque é o que dá contraste legível sobre ela'.",
+      "5. `--primary-hover` = o hex clareado ~15% (misture 15% de branco). `rgb` = os três canais decimais do hex, para montar `brilho`, `filete`, `selecao` e `atmosfera` pelos moldes de `formulas`."
+    ],
+    "contraste": "L = 0.2126*R' + 0.7152*G' + 0.0722*B', onde cada canal C' = C/255 <= 0.03928 ? (C/255)/12.92 : (((C/255)+0.055)/1.055)^2.4. Contraste = (Lclaro + 0.05) / (Lescuro + 0.05). Precisa ser >= 4.5.",
+    "formulas": {
+      "brilho": "0 0 0 1px rgba(<rgb>, 0.35), 0 8px 24px rgba(<rgb>, 0.18)",
+      "filete": "0 0 12px rgba(<rgb>, 0.65)",
+      "selecao": "rgba(<rgb>, 0.35)",
+      "atmosfera": "os três canais do hex escurecidos até ~35% da luminância original (o gradiente de fundo é uma sombra da cor, não a cor)"
+    }
+  },
+  "acentos": {
+    "menta": {
+      "primary": "#35D49A",
+      "primary_foreground": "#06261B",
+      "primary_hover": "#5BE0AF",
+      "rgb": "53, 212, 154",
+      "contraste_conferido": 8.46,
+      "brilho": "0 0 0 1px rgba(53, 212, 154, 0.35), 0 8px 24px rgba(53, 212, 154, 0.18)",
+      "filete": "0 0 12px rgba(53, 212, 154, 0.65)",
+      "selecao": "rgba(53, 212, 154, 0.35)",
+      "atmosfera": "15, 95, 74"
+    },
+    "azul": {
+      "primary": "#4C8DFF",
+      "primary_foreground": "#051A33",
+      "primary_hover": "#7BABFF",
+      "rgb": "76, 141, 255",
+      "contraste_conferido": 5.42,
+      "brilho": "0 0 0 1px rgba(76, 141, 255, 0.35), 0 8px 24px rgba(76, 141, 255, 0.18)",
+      "filete": "0 0 12px rgba(76, 141, 255, 0.65)",
+      "selecao": "rgba(76, 141, 255, 0.35)",
+      "atmosfera": "24, 60, 122"
+    },
+    "violeta": {
+      "primary": "#A77BFF",
+      "primary_foreground": "#1B0B3B",
+      "primary_hover": "#C2A0FF",
+      "rgb": "167, 123, 255",
+      "contraste_conferido": 5.97,
+      "brilho": "0 0 0 1px rgba(167, 123, 255, 0.35), 0 8px 24px rgba(167, 123, 255, 0.18)",
+      "filete": "0 0 12px rgba(167, 123, 255, 0.65)",
+      "selecao": "rgba(167, 123, 255, 0.35)",
+      "atmosfera": "70, 44, 128"
+    },
+    "rosa": {
+      "primary": "#FF5FA2",
+      "primary_foreground": "#2B0716",
+      "primary_hover": "#FF7FB5",
+      "rgb": "255, 138, 91",
+      "contraste_conferido": 6.97,
+      "brilho": "0 0 0 1px rgba(255,95,162,.35), 0 8px 24px rgba(255,95,162,.18)",
+      "filete": "0 0 12px rgba(255,95,162,.55)",
+      "selecao": "rgba(255,95,162,.28)",
+      "atmosfera": "#5F0F3A",
+      "_aviso": "#FF8A5B é o mesmo hex de `--quente`. A semântica NÃO muda: diga ao cliente em uma linha que a pílula de lead quente vai ficar da mesma cor do acento, e que o azul ou o violeta separam melhor as duas coisas.",
+      "contraste_primary_foreground": 8.9,
+      "nota": "rosa quente; não colide com nenhuma cor de estado"
+    }
+  },
+  "temas": {
+    "noturno": {
+      "_nota": "É o que já está em `src/styles.css`. Se escolhas.visual.estilo = noturno, não reescreva nada de superfície: só o acento.",
+      "root": {
+        "--background": "#0b1220",
+        "--foreground": "#e8edf5",
+        "--card": "rgba(18, 27, 46, 0.72)",
+        "--card-foreground": "#e8edf5",
+        "--popover": "#121b2e",
+        "--popover-foreground": "#e8edf5",
+        "--secondary": "rgba(255, 255, 255, 0.06)",
+        "--secondary-foreground": "#e8edf5",
+        "--muted": "rgba(255, 255, 255, 0.05)",
+        "--muted-foreground": "#97a3b8",
+        "--accent": "rgba(255, 255, 255, 0.07)",
+        "--accent-foreground": "#e8edf5",
+        "--border": "rgba(255, 255, 255, 0.08)",
+        "--border-forte": "rgba(255, 255, 255, 0.12)",
+        "--input": "rgba(255, 255, 255, 0.04)",
+        "--overlay": "rgba(5, 10, 20, 0.55)",
+        "--modal": "rgba(14, 22, 38, 0.62)",
+        "--sidebar": "rgba(12, 19, 34, 0.6)",
+        "--sidebar-foreground": "#e8edf5",
+        "--sidebar-accent": "rgba(255, 255, 255, 0.07)",
+        "--sidebar-accent-foreground": "#e8edf5",
+        "--sidebar-border": "rgba(255, 255, 255, 0.08)"
+      },
+      "theme_inline": {
+        "--shadow-suave": "0 10px 30px rgba(0, 0, 0, 0.35)",
+        "--shadow-card": "inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 30px rgba(0, 0, 0, 0.35)",
+        "--shadow-realce": "inset 0 1px 0 rgba(255, 255, 255, 0.06)",
+        "--shadow-modal": "0 30px 80px rgba(0, 0, 0, 0.5)"
+      },
+      "base": {
+        "html.color-scheme": "dark",
+        "*.scrollbar-color": "rgba(255, 255, 255, 0.14) transparent",
+        "body::before.background": "radial-gradient(900px 620px at 8% -8%, rgba(<atmosfera do acento>, 0.18), transparent 62%), radial-gradient(860px 640px at 104% 104%, rgba(35, 48, 107, 0.18), transparent 60%)",
+        "body::after.opacity": "0.04",
+        "picker-indicator.filter": "invert(0.8)"
+      }
+    },
+    "claro": {
+      "_nota": "Mesma estrutura, mesmo vidro, mesma atmosfera: o que inverte é fundo/superfície/texto/borda. Substitua estas chaves no `:root`, as quatro sombras em `@theme inline` e as cinco regras de `@layer base`.",
+      "root": {
+        "--background": "#f4f6fa",
+        "--foreground": "#0f1729",
+        "--card": "rgba(255, 255, 255, 0.78)",
+        "--card-foreground": "#0f1729",
+        "--popover": "#ffffff",
+        "--popover-foreground": "#0f1729",
+        "--secondary": "rgba(15, 23, 41, 0.05)",
+        "--secondary-foreground": "#0f1729",
+        "--muted": "rgba(15, 23, 41, 0.04)",
+        "--muted-foreground": "#5a6880",
+        "--accent": "rgba(15, 23, 41, 0.06)",
+        "--accent-foreground": "#0f1729",
+        "--border": "rgba(15, 23, 41, 0.10)",
+        "--border-forte": "rgba(15, 23, 41, 0.16)",
+        "--input": "rgba(15, 23, 41, 0.03)",
+        "--overlay": "rgba(15, 23, 41, 0.35)",
+        "--modal": "rgba(255, 255, 255, 0.78)",
+        "--sidebar": "rgba(255, 255, 255, 0.72)",
+        "--sidebar-foreground": "#0f1729",
+        "--sidebar-accent": "rgba(15, 23, 41, 0.06)",
+        "--sidebar-accent-foreground": "#0f1729",
+        "--sidebar-border": "rgba(15, 23, 41, 0.10)"
+      },
+      "theme_inline": {
+        "--shadow-suave": "0 10px 30px rgba(15, 23, 41, 0.10)",
+        "--shadow-card": "inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 10px 30px rgba(15, 23, 41, 0.08)",
+        "--shadow-realce": "inset 0 1px 0 rgba(255, 255, 255, 0.9)",
+        "--shadow-modal": "0 30px 80px rgba(15, 23, 41, 0.18)"
+      },
+      "base": {
+        "html.color-scheme": "light",
+        "*.scrollbar-color": "rgba(15, 23, 41, 0.18) transparent",
+        "body::before.background": "radial-gradient(900px 620px at 8% -8%, rgba(<atmosfera do acento>, 0.10), transparent 62%), radial-gradient(860px 640px at 104% 104%, rgba(35, 48, 107, 0.08), transparent 60%)",
+        "body::after.opacity": "0.025",
+        "picker-indicator.filter": "none"
+      },
+      "contraste_conferido": {
+        "foreground_sobre_background": 16.5,
+        "muted_foreground_sobre_background": 5.2
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+sku,nome,categoria,descricao,preco,preco_pix,estoque,prazo_envio_dias,peso_gramas,ativo
+AT-FONE-001,Fone Bluetooth Aurora Pulse,Fones,Fone intra-auricular sem fio com estojo de carga e 24h de bateria,189.90,179.90,12,2,60,sim
+AT-FONE-002,Fone Bluetooth Aurora Pulse Pro,Fones,Cancelamento de ruído ativo e resistência a suor IPX5,349.90,329.90,5,2,70,sim
+AT-FONE-003,Headphone Aurora Studio,Fones,Over-ear com 40h de bateria e microfone para chamadas,459.90,429.90,3,3,280,sim
+AT-FONE-004,Fone com fio Aurora Basic,Fones,"Conector P2 com microfone, ideal para reuniões",49.90,47.90,40,2,25,sim
+AT-CAIXA-001,Caixa de Som Aurora Beat 10W,Caixas de som,Bluetooth à prova d'água IPX7 com 12h de bateria,229.90,219.90,8,2,540,sim
+AT-CAIXA-002,Caixa de Som Aurora Beat 30W,Caixas de som,Som estéreo com graves reforçados e alça de transporte,449.90,419.90,0,3,1200,sim
+AT-WATCH-001,Smartwatch Aurora Fit,Smartwatches,"Monitor cardíaco e de sono, GPS conectado, 7 dias de bateria",399.90,379.90,6,2,45,sim
+AT-WATCH-002,Smartwatch Aurora Fit Pro,Smartwatches,"Tela AMOLED, chamadas pelo relógio, oxímetro e 10 dias de bateria",699.90,659.90,2,2,52,sim
+AT-CARR-001,Carregador Turbo 20W USB-C,Carregadores,Carregamento rápido compatível com iPhone e Android,79.90,75.90,30,2,60,sim
+AT-CARR-002,Carregador Duplo 45W USB-C e USB-A,Carregadores,Carrega notebook leve e celular ao mesmo tempo,149.90,142.90,15,2,110,sim
+AT-CARR-003,Carregador sem fio Aurora Pad 15W,Carregadores,Base de carregamento por indução com LED discreto,119.90,113.90,9,2,140,sim
+AT-CABO-001,Cabo USB-C para USB-C 1m,Cabos,"Trançado em nylon, suporta 60W",39.90,37.90,50,2,35,sim
+AT-CABO-002,Cabo Lightning para USB-C 1m,Cabos,"Certificado MFi, trançado em nylon",69.90,66.90,22,2,35,sim
+AT-CABO-003,Cabo USB-C 2m reforçado,Cabos,"Trançado em nylon com proteção nas pontas, 100W",59.90,56.90,0,2,55,sim
+AT-POWER-001,Power Bank 10.000mAh,Power banks,"Duas saídas, carrega o celular 2 vezes",139.90,132.90,18,2,220,sim
+AT-POWER-002,Power Bank 20.000mAh 22.5W,Power banks,Carregamento rápido bidirecional e visor de carga,229.90,219.90,7,2,410,sim
+AT-CAPA-001,Capa Anti-impacto Aurora Shield,Capas e películas,"Bordas reforçadas, transparente, para os principais modelos",59.90,56.90,35,2,40,sim
+AT-CAPA-002,Película de vidro 3D,Capas e películas,Cobertura total com aplicador incluso,39.90,37.90,60,2,30,sim
+AT-TECL-001,Teclado Mecânico Aurora Key 60%,Periféricos,"Switch tátil, RGB, cabo destacável",329.90,309.90,4,3,650,sim
+AT-MOUSE-001,Mouse sem fio Aurora Glide,Periféricos,"Silencioso, 3 níveis de DPI, bateria de 6 meses",89.90,85.90,25,2,90,sim
+AT-WEBCAM-001,Webcam Full HD Aurora Cam,Periféricos,1080p 30fps com microfone duplo e tampa de privacidade,199.90,189.90,11,2,120,sim
+AT-HUB-001,Hub USB-C 6 em 1,Periféricos,"HDMI 4K, 2 portas USB 3.0, leitor de cartão e PD 100W",179.90,169.90,9,2,95,sim
+AT-SUP-001,Suporte veicular magnético,Suportes,"Fixação na saída de ar, compatível com qualquer celular",49.90,47.90,28,2,80,sim
+AT-SUP-002,Suporte de mesa articulado,Suportes,"Alumínio, ajuste de altura e ângulo, para celular e tablet",79.90,75.90,14,2,300,sim
+AT-RING-001,Ring Light 10 polegadas com tripé,Iluminação,"3 tons de luz, 10 níveis, tripé de 1,6m e suporte para celular",129.90,123.90,6,3,900,sim

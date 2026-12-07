@@ -1,0 +1,9 @@
+tipo,nome,descricao,parcelas_max,juros_mensal_pct,desconto_pct,valor_minimo,valor,regioes,ativo
+pagamento,PIX,Pagamento à vista com 5% de desconto. Confirmação em minutos.,1,0,5,0,0,todas,sim
+pagamento,Cartão de crédito até 3x,Sem juros em até 3 parcelas.,3,0,0,50,0,todas,sim
+pagamento,Cartão de crédito de 4x a 10x,"Parcelamento com juros de 1,99% ao mês. Parcela mínima de R$ 50.",10,1.99,0,50,0,todas,sim
+pagamento,Boleto bancário,À vista. Compensação em até 2 dias úteis.,1,0,0,0,0,todas,sim
+frete,Frete grátis Sul e Sudeste,Pedidos a partir de R$ 299 para capitais e regiões metropolitanas do Sul e Sudeste. Prazo de 2 a 4 dias úteis.,0,0,0,299,0,Sul e Sudeste,sim
+frete,Frete fixo Sul e Sudeste,"Para pedidos abaixo de R$ 299. Prazo de 2 a 4 dias úteis.",0,0,0,0,19.90,Sul e Sudeste,sim
+frete,Frete fixo demais regiões,"Norte, Nordeste e Centro-Oeste. Prazo de 5 a 9 dias úteis.",0,0,0,0,29.90,Norte Nordeste e Centro-Oeste,sim
+frete,Retirada na loja,Grátis. Retirada em até 2 dias úteis na loja em Florianópolis.,0,0,0,0,0,Florianópolis,sim

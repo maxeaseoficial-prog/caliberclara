@@ -1,0 +1,22 @@
+# SDR Kit · Etapa 2 · Canal WhatsApp (Evolution)
+# Acrescente ao supabase/config.toml do projeto. verify_jwt = false nas funções que recebem webhook
+# ou chamada interna (cron, função→função): elas validam sozinhas com ?token= / x-token-interno.
+# evolution-conectar fica com verify_jwt = true: só o usuário logado no app pode mexer na conexão.
+
+[functions.evolution-conectar]
+verify_jwt = true
+
+[functions.whatsapp-entrada]
+verify_jwt = false
+
+[functions.midia-processar]
+verify_jwt = false
+
+[functions.historico-importar]
+verify_jwt = false
+
+[functions.fila-tick]
+verify_jwt = false
+
+[functions.whatsapp-envio]
+verify_jwt = false

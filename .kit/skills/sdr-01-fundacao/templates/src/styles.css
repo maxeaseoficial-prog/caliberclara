@@ -1,0 +1,332 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+/*
+ * SDR Kit · design system "Vitrine noturna".
+ *
+ * Tema único, escuro e deliberado: um cockpit de vendas pelo WhatsApp. Vidro, atmosfera,
+ * acento esmeralda e semânticas separadas (quente, morno, frio, humano, régua, erro).
+ *
+ * - Os valores finais vivem em :root (não existe .dark nem tema claro).
+ * - O bloco @theme inline mapeia as variáveis para utilitários do Tailwind v4
+ *   (--color-quente → text-quente, bg-quente/15; --shadow-brilho → shadow-brilho; --font-display → font-display).
+ * - Nenhum componente usa cor literal: tudo passa por estes tokens.
+ */
+
+@theme inline {
+  /* Tipografia */
+  --font-sans:
+    "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display:
+    "Bricolage Grotesque", "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Raio: inputs 10, cards 14, pílulas 999 */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 24px;
+  --radius-3xl: 32px;
+  --radius-4xl: 40px;
+
+  /* Cores shadcn */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-border-forte: var(--border-forte);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-overlay: var(--overlay);
+  --color-modal: var(--modal);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Semânticas (separadas do acento) */
+  --color-quente: var(--quente);
+  --color-morno: var(--morno);
+  --color-frio: var(--frio);
+  --color-humano: var(--humano);
+  --color-regua: var(--regua);
+  --color-erro: var(--erro);
+
+  /* Sombras */
+  --shadow-suave: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-realce: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-brilho: 0 0 0 1px rgba(53, 212, 154, 0.35), 0 8px 24px rgba(53, 212, 154, 0.18);
+  --shadow-modal: 0 30px 80px rgba(0, 0, 0, 0.5);
+  --shadow-filete: 0 0 12px rgba(53, 212, 154, 0.65);
+
+  /* Motion */
+  --ease-saida: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-modal-in: modal-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-modal-out: modal-out 150ms ease-out both;
+  --animate-surgir: surgir 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+:root {
+  --radius: 14px;
+
+  --background: #0b1220;
+  --foreground: #e8edf5;
+  --card: rgba(18, 27, 46, 0.72);
+  --card-foreground: #e8edf5;
+  --popover: #121b2e;
+  --popover-foreground: #e8edf5;
+
+  --primary: #35d49a;
+  --primary-foreground: #06261b;
+  --primary-hover: #5be0af;
+
+  --secondary: rgba(255, 255, 255, 0.06);
+  --secondary-foreground: #e8edf5;
+  --muted: rgba(255, 255, 255, 0.05);
+  --muted-foreground: #97a3b8;
+  --accent: rgba(255, 255, 255, 0.07);
+  --accent-foreground: #e8edf5;
+
+  --destructive: #ff6b6b;
+  --destructive-foreground: #2b0b0b;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-forte: rgba(255, 255, 255, 0.12);
+  --input: rgba(255, 255, 255, 0.04);
+  --ring: #35d49a;
+
+  --overlay: rgba(5, 10, 20, 0.55);
+  --modal: rgba(14, 22, 38, 0.62);
+
+  /* Semânticas */
+  --quente: #ff8a5b;
+  --morno: #f5c451;
+  --frio: #6fa8ff;
+  --humano: #c792ea;
+  --regua: #e2a23b;
+  --erro: #ff6b6b;
+
+  --chart-1: #35d49a;
+  --chart-2: #6fa8ff;
+  --chart-3: #f5c451;
+  --chart-4: #c792ea;
+  --chart-5: #ff8a5b;
+
+  --sidebar: rgba(12, 19, 34, 0.6);
+  --sidebar-foreground: #e8edf5;
+  --sidebar-primary: #35d49a;
+  --sidebar-primary-foreground: #06261b;
+  --sidebar-accent: rgba(255, 255, 255, 0.07);
+  --sidebar-accent-foreground: #e8edf5;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-ring: #35d49a;
+}
+
+/*
+ * Anima só `opacity` e `scale` (propriedades independentes). No Tailwind v4 as classes
+ * `translate-x-*`/`translate-y-*` escrevem a propriedade `translate`, que SOMA com `transform`:
+ * usar `transform: translate(-50%,-50%)` no keyframe deslocaria o modal duas vezes.
+ */
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    scale: 0.98;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes modal-out {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+  }
+
+  html {
+    color-scheme: dark;
+    background-color: var(--color-background);
+  }
+
+  body {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 22px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Atmosfera fixa atrás de tudo: esmeralda no alto à esquerda, índigo embaixo à direita. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+      radial-gradient(900px 620px at 8% -8%, rgba(15, 95, 74, 0.18), transparent 62%),
+      radial-gradient(860px 640px at 104% 104%, rgba(35, 48, 107, 0.18), transparent 60%);
+  }
+
+  /* Grain sutil (ruído em SVG) a 4%. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+  }
+
+  ::selection {
+    background: rgba(53, 212, 154, 0.35);
+    color: var(--color-foreground);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type="time"]::-webkit-calendar-picker-indicator,
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.8);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Escala tipográfica do sistema */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+
+@utility titulo-pagina {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--color-foreground);
+}
+
+@utility titulo-secao {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-foreground);
+}
+
+@utility titulo-bloco {
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--color-foreground);
+}
+
+@utility num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Superfície de vidro: fundo translúcido, borda fina, realce superior, blur. */
+@utility vidro {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+@utility vidro-leve {
+  background-color: var(--color-input);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-realce);
+}

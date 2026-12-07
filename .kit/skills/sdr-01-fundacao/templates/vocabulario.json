@@ -1,0 +1,63 @@
+{
+  "_leia": "SDR Kit · rótulos e regras por `escolhas.negocio.tipo`. A etapa 01 aplica isto às telas copiadas e ao seed; a 03 usa `verbo_entrega`, `termos_proibidos` e `item_plural` na persona e nas descrições das ferramentas; a 05 usa `verbo_entrega` e `pos_pagamento`; a 06 usa `objetivo_estoque_muda`. O SCHEMA DO BANCO É O MESMO NOS TRÊS TIPOS: nenhuma coluna sai da tabela `produtos`. Só mudam DEFAULT, seed, tela e texto.",
+  "_como_aplicar": {
+    "tela_catalogo": "src/routes/_app/catalogo.tsx: PageHeader.titulo = titulo_catalogo, PageHeader.descricao = descricao_catalogo, TabsTrigger 'produtos' = aba_catalogo.",
+    "tabela": "src/components/catalogo/TabelaProdutos.tsx: apague o <TableHead> e o <TableCell> de cada coluna de `colunas_ocultas`; com `estoque` oculto apague também o componente SeloEstoque e suas chamadas. Troque 'Produto' por item_singular no cabeçalho e no EmptyState.",
+    "importador": "src/components/catalogo/camposImportacao.ts: apague de CAMPOS_PRODUTO as entradas cuja `chave` esteja em `colunas_ocultas`. O que sobrar de obrigatório é `campos_csv_obrigatorios`.",
+    "defaults": "Quando `alterar_defaults` existir, aplique as linhas junto com a 0001 (a coluna continua na tabela; muda só o valor que ela assume sozinha) e registre-as no mesmo arquivo de migration.",
+    "ferramentas": "Nas descrições de `buscar_produtos` e `consultar_estoque` em supabase/functions/_shared/ferramentas.ts, troque 'produtos' por item_plural e 'prazo de envio' pelo que `termos_proibidos` permitir.",
+    "persona": "Onde a persona padrão diz 'enviar', use `verbo_entrega`. Nenhuma frase da persona pode citar um item de `termos_proibidos`."
+  },
+  "produtos": {
+    "item_singular": "produto",
+    "item_plural": "produtos",
+    "titulo_catalogo": "Catálogo",
+    "aba_catalogo": "Produtos",
+    "descricao_catalogo": "O que o agente oferece e como o cliente pode pagar. Clique numa célula para editar.",
+    "colunas_ocultas": [],
+    "campos_csv_obrigatorios": ["sku", "nome", "preco"],
+    "verbo_entrega": "enviar",
+    "frase_estoque_zero": "Sem estoque",
+    "pos_pagamento": "Pagamento confirmado. Vou enviar e te mando o código de rastreio assim que postar.",
+    "termos_proibidos": [],
+    "alterar_defaults": [],
+    "objetivo_estoque_muda": "Última mensagem, leve: deixar a porta aberta e avisar que o estoque muda."
+  },
+  "servicos": {
+    "item_singular": "serviço",
+    "item_plural": "serviços",
+    "titulo_catalogo": "Serviços",
+    "aba_catalogo": "Serviços",
+    "descricao_catalogo": "O que o agente oferece e como o cliente pode pagar. Clique numa célula para editar.",
+    "colunas_ocultas": ["estoque", "prazo_envio_dias", "peso_gramas"],
+    "campos_csv_obrigatorios": ["sku", "nome", "preco"],
+    "verbo_entrega": "agendar",
+    "frase_estoque_zero": "Indisponível no momento",
+    "pos_pagamento": "Pagamento confirmado. Uma pessoa da equipe entra em contato para agendar com você.",
+    "termos_proibidos": ["frete", "prazo de envio", "rastreio", "estoque", "peso"],
+    "alterar_defaults": [
+      "alter table public.produtos alter column estoque set default 999999;",
+      "alter table public.produtos alter column prazo_envio_dias set default 0;"
+    ],
+    "objetivo_estoque_muda": "Última mensagem, leve: deixar a porta aberta e lembrar que a agenda enche."
+  },
+  "digital": {
+    "item_singular": "produto digital",
+    "item_plural": "produtos digitais",
+    "titulo_catalogo": "Produtos digitais",
+    "aba_catalogo": "Produtos digitais",
+    "descricao_catalogo": "O que o agente oferece e como o cliente pode pagar. Clique numa célula para editar.",
+    "colunas_ocultas": ["estoque", "prazo_envio_dias", "peso_gramas"],
+    "campos_csv_obrigatorios": ["sku", "nome", "preco"],
+    "verbo_entrega": "liberar o acesso",
+    "frase_estoque_zero": "Indisponível no momento",
+    "pos_pagamento": "Pagamento confirmado. O acesso é liberado pela loja e chega para você em seguida.",
+    "termos_proibidos": ["frete", "prazo de envio", "rastreio", "estoque", "peso"],
+    "alterar_defaults": [
+      "alter table public.produtos alter column estoque set default 999999;",
+      "alter table public.produtos alter column prazo_envio_dias set default 0;"
+    ],
+    "objetivo_estoque_muda": "Última mensagem, leve: deixar a porta aberta e lembrar que a condição desta semana acaba.",
+    "_limitacao_entrega": "O kit v0.3 NÃO tem campo `entrega_url` no produto nem entrega automática de acesso. A instrução da etapa 01 é: guardar o link ou as instruções de acesso em `produtos.descricao`, e a persona (etapa 03) diz que a loja libera o acesso logo após o pagamento, sem prometer link automático. Declare isso ao cliente em uma linha e grave em `estado.proximos_passos`: 'entrega automática do acesso digital (campo entrega_url e envio do link) não existe no kit'."
+  }
+}

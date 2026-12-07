@@ -1,0 +1,6 @@
+# SDR Kit · Etapa 7 · acrescente ao supabase/config.toml do projeto
+# transferencia-acao é chamada pelo app com o usuário logado e por chamadas internas; valida JWT ou token interno por conta própria
+# (verify_jwt = false porque a chave sb_secret_* falha no verify_jwt do gateway; a função é quem decide).
+
+[functions.transferencia-acao]
+verify_jwt = false

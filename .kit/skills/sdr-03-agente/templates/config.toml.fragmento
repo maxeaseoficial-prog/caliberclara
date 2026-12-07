@@ -1,0 +1,4 @@
+# SDR Kit · Etapa 3 · acrescentar ao supabase/config.toml
+# agente-sdr recebe chamada interna (fila-tick) e do simulador; valida token interno ou JWT do usuário por conta própria.
+[functions.agente-sdr]
+verify_jwt = false

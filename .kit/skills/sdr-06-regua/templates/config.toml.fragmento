@@ -1,0 +1,6 @@
+# SDR Kit · Etapa 6 · acrescente ao supabase/config.toml do projeto
+# regua-tick é chamada pelo cron sdr-regua-tick (a cada 15 min) via chamar_funcao (x-token-interno)
+# e pelo botão "Enviar passo agora" da tela Régua (body {inscricao_id, forcar: true}).
+
+[functions.regua-tick]
+verify_jwt = false
