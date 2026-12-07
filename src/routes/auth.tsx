@@ -90,20 +90,20 @@ function AuthPage() {
             <Marca tamanho={40} titulo="Cáliber Clara" />
             <div>
               <p className="font-display text-xl font-bold leading-none">Cáliber Clara</p>
-              <p className="mt-1 text-xs text-muted-foreground">Vendas no WhatsApp, com a Lia</p>
+              <p className="mt-1 text-xs text-muted-foreground">Vendas no WhatsApp, com a Clara</p>
             </div>
           </div>
 
           <div className="mt-7">
             <p className="eyebrow">{mode === "signin" ? "Acesso" : "Nova conta"}</p>
             <h1 className="titulo-secao mt-1">
-              {mode === "signin" ? "Entre no seu cockpit" : "Crie sua conta"}
+              {mode === "signin" ? "Faça seu login para acessar a Clara" : "Crie sua conta"}
             </h1>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {mode === "signin"
-                ? "Use o e-mail e a senha da sua loja."
-                : "Um e-mail e uma senha bastam para começar."}
-            </p>
+            {mode !== "signin" && (
+              <p className="mt-1 text-sm text-muted-foreground">
+                Um e-mail e uma senha bastam para começar.
+              </p>
+            )}
           </div>
 
           <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">
@@ -118,7 +118,7 @@ function AuthPage() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="voce@sualoja.com.br"
+                placeholder="voce@email.com"
               />
             </div>
 
