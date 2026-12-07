@@ -1,9 +1,15 @@
-// SDR Kit · placeholder da etapa 1: a tela real chega na etapa 6 e sobrescreve este arquivo.
+// Cáliber Clara · Régua (em construção).
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_app/regua")({
-  head: () => ({ meta: [{ title: "Régua · SDR Kit" }] }),
+  head: () => ({ meta: [{ title: "Régua · Cáliber Clara" }] }),
   component: () => (
-    <p className="p-6 text-sm text-muted-foreground">Régua chega na etapa 6 do SDR Kit.</p>
+    <div className="p-6 md:p-8">
+      <h1 className="titulo-pagina">Régua</h1>
+      <p className="mt-1 text-sm text-muted-foreground">Sequências de mensagens para nutrir e reativar leads.</p>
+      <div className="mt-6 rounded-xl border border-dashed border-border-forte bg-card p-10 text-center text-sm text-muted-foreground">
+        Em construção.
+      </div>
+    </div>
   ),
 });

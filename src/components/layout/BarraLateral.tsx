@@ -2,18 +2,15 @@
 // (Operação, Loja, Automação) e, no rodapé, Configurações, o avatar de quem está logado e Sair.
 // A etapa 7 (Equipe) acrescenta "/equipe" ao tipo RotaDoMenu e o item
 // { rotulo: "Equipe", rota: "/equipe", icone: Users } no grupo Automacao, depois de Regua.
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import {
   Kanban,
   LayoutDashboard,
-  LogOut,
   MessageSquare,
   Repeat,
   Settings,
   type LucideIcon,
 } from "lucide-react";
-import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
 import { Marca } from "@/components/ui-kit/Marca";
 
@@ -57,9 +54,6 @@ export const ITEM_CONFIGURACOES: ItemMenu = {
 };
 
 interface Props {
-  nomeLoja: string;
-  onboardingConcluido?: boolean;
-  emailUsuario?: string | null | undefined;
   aoNavegar?: () => void;
   className?: string;
 }
@@ -84,18 +78,7 @@ function ItemLink({ item, aoNavegar }: { item: ItemMenu; aoNavegar?: (() => void
   );
 }
 
-export function BarraLateral({ emailUsuario, aoNavegar, className }: Props) {
-  const navigate = useNavigate();
-
-  async function sair() {
-    const { error } = await supabase.auth.signOut();
-    if (error) {
-      toast.error("Não foi possível sair. Tente de novo.");
-      return;
-    }
-    void navigate({ to: "/auth", replace: true });
-  }
-
+export function BarraLateral({ aoNavegar, className }: Props) {
   return (
     <aside
       className={cn(
@@ -106,24 +89,13 @@ export function BarraLateral({ emailUsuario, aoNavegar, className }: Props) {
       <div className="mb-5">
         <Marca tamanho={32} titulo="Cáliber Clara" />
       </div>
-
       <nav className="flex flex-1 flex-col items-center gap-1.5" aria-label="Menu principal">
         {ITENS_MENU.map((item) => (
           <ItemLink key={item.rota} item={item} aoNavegar={aoNavegar} />
         ))}
       </nav>
-
       <div className="flex flex-col items-center gap-1.5">
         <ItemLink item={ITEM_CONFIGURACOES} aoNavegar={aoNavegar} />
-        <button
-          type="button"
-          onClick={sair}
-          aria-label="Sair"
-          title={emailUsuario ? `Sair (${emailUsuario})` : "Sair"}
-          className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <LogOut className="h-5 w-5" aria-hidden />
-        </button>
       </div>
     </aside>
   );

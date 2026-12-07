@@ -11,14 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteImport } from './routes/_app'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as DemoRouteImport } from './routes/demo'
-import { Route as DemoCrmRouteImport } from './routes/demo-crm'
-import { Route as AppCatalogoRouteImport } from './routes/_app/catalogo'
 import { Route as AppConfiguracoesRouteImport } from './routes/_app/configuracoes'
 import { Route as AppConversasRouteImport } from './routes/_app/conversas'
 import { Route as AppCrmRouteImport } from './routes/_app/crm'
-import { Route as AppOnboardingRouteImport } from './routes/_app/onboarding'
 import { Route as AppPainelRouteImport } from './routes/_app/painel'
 import { Route as AppReguaRouteImport } from './routes/_app/regua'
 
@@ -30,26 +25,6 @@ const IndexRoute = IndexRouteImport.update({
 const AppRoute = AppRouteImport.update({
   id: '/_app',
   getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DemoRoute = DemoRouteImport.update({
-  id: '/demo',
-  path: '/demo',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DemoCrmRoute = DemoCrmRouteImport.update({
-  id: '/demo-crm',
-  path: '/demo-crm',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AppCatalogoRoute = AppCatalogoRouteImport.update({
-  id: '/catalogo',
-  path: '/catalogo',
-  getParentRoute: () => AppRoute,
 } as any)
 const AppConfiguracoesRoute = AppConfiguracoesRouteImport.update({
   id: '/configuracoes',
@@ -66,11 +41,6 @@ const AppCrmRoute = AppCrmRouteImport.update({
   path: '/crm',
   getParentRoute: () => AppRoute,
 } as any)
-const AppOnboardingRoute = AppOnboardingRouteImport.update({
-  id: '/onboarding',
-  path: '/onboarding',
-  getParentRoute: () => AppRoute,
-} as any)
 const AppPainelRoute = AppPainelRouteImport.update({
   id: '/painel',
   path: '/painel',
@@ -84,27 +54,17 @@ const AppReguaRoute = AppReguaRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/auth': typeof AuthRoute
-  '/demo': typeof DemoRoute
-  '/demo-crm': typeof DemoCrmRoute
-  '/catalogo': typeof AppCatalogoRoute
   '/configuracoes': typeof AppConfiguracoesRoute
   '/conversas': typeof AppConversasRoute
   '/crm': typeof AppCrmRoute
-  '/onboarding': typeof AppOnboardingRoute
   '/painel': typeof AppPainelRoute
   '/regua': typeof AppReguaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/auth': typeof AuthRoute
-  '/demo': typeof DemoRoute
-  '/demo-crm': typeof DemoCrmRoute
-  '/catalogo': typeof AppCatalogoRoute
   '/configuracoes': typeof AppConfiguracoesRoute
   '/conversas': typeof AppConversasRoute
   '/crm': typeof AppCrmRoute
-  '/onboarding': typeof AppOnboardingRoute
   '/painel': typeof AppPainelRoute
   '/regua': typeof AppReguaRoute
 }
@@ -112,56 +72,25 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_app': typeof AppRouteWithChildren
-  '/auth': typeof AuthRoute
-  '/demo': typeof DemoRoute
-  '/demo-crm': typeof DemoCrmRoute
-  '/_app/catalogo': typeof AppCatalogoRoute
   '/_app/configuracoes': typeof AppConfiguracoesRoute
   '/_app/conversas': typeof AppConversasRoute
   '/_app/crm': typeof AppCrmRoute
-  '/_app/onboarding': typeof AppOnboardingRoute
   '/_app/painel': typeof AppPainelRoute
   '/_app/regua': typeof AppReguaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
-    | '/auth'
-    | '/demo'
-    | '/demo-crm'
-    | '/catalogo'
-    | '/configuracoes'
-    | '/conversas'
-    | '/crm'
-    | '/onboarding'
-    | '/painel'
-    | '/regua'
+    '/' | '/configuracoes' | '/conversas' | '/crm' | '/painel' | '/regua'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/auth'
-    | '/demo'
-    | '/demo-crm'
-    | '/catalogo'
-    | '/configuracoes'
-    | '/conversas'
-    | '/crm'
-    | '/onboarding'
-    | '/painel'
-    | '/regua'
+  to: '/' | '/configuracoes' | '/conversas' | '/crm' | '/painel' | '/regua'
   id:
     | '__root__'
     | '/'
     | '/_app'
-    | '/auth'
-    | '/demo'
-    | '/demo-crm'
-    | '/_app/catalogo'
     | '/_app/configuracoes'
     | '/_app/conversas'
     | '/_app/crm'
-    | '/_app/onboarding'
     | '/_app/painel'
     | '/_app/regua'
   fileRoutesById: FileRoutesById
@@ -169,9 +98,6 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AppRoute: typeof AppRouteWithChildren
-  AuthRoute: typeof AuthRoute
-  DemoRoute: typeof DemoRoute
-  DemoCrmRoute: typeof DemoCrmRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -189,34 +115,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/'
       preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/demo': {
-      id: '/demo'
-      path: '/demo'
-      fullPath: '/demo'
-      preLoaderRoute: typeof DemoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/demo-crm': {
-      id: '/demo-crm'
-      path: '/demo-crm'
-      fullPath: '/demo-crm'
-      preLoaderRoute: typeof DemoCrmRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_app/catalogo': {
-      id: '/_app/catalogo'
-      path: '/catalogo'
-      fullPath: '/catalogo'
-      preLoaderRoute: typeof AppCatalogoRouteImport
-      parentRoute: typeof AppRoute
     }
     '/_app/configuracoes': {
       id: '/_app/configuracoes'
@@ -239,13 +137,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCrmRouteImport
       parentRoute: typeof AppRoute
     }
-    '/_app/onboarding': {
-      id: '/_app/onboarding'
-      path: '/onboarding'
-      fullPath: '/onboarding'
-      preLoaderRoute: typeof AppOnboardingRouteImport
-      parentRoute: typeof AppRoute
-    }
     '/_app/painel': {
       id: '/_app/painel'
       path: '/painel'
@@ -264,21 +155,17 @@ declare module '@tanstack/react-router' {
 }
 
 interface AppRouteChildren {
-  AppCatalogoRoute: typeof AppCatalogoRoute
   AppConfiguracoesRoute: typeof AppConfiguracoesRoute
   AppConversasRoute: typeof AppConversasRoute
   AppCrmRoute: typeof AppCrmRoute
-  AppOnboardingRoute: typeof AppOnboardingRoute
   AppPainelRoute: typeof AppPainelRoute
   AppReguaRoute: typeof AppReguaRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
-  AppCatalogoRoute: AppCatalogoRoute,
   AppConfiguracoesRoute: AppConfiguracoesRoute,
   AppConversasRoute: AppConversasRoute,
   AppCrmRoute: AppCrmRoute,
-  AppOnboardingRoute: AppOnboardingRoute,
   AppPainelRoute: AppPainelRoute,
   AppReguaRoute: AppReguaRoute,
 }
@@ -288,9 +175,6 @@ const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppRoute: AppRouteWithChildren,
-  AuthRoute: AuthRoute,
-  DemoRoute: DemoRoute,
-  DemoCrmRoute: DemoCrmRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
